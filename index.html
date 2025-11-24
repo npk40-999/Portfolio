@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prasannakumar | Java Full Stack Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* ---------- BASIC RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background: #0f172a;
+            color: #e5e7eb;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ---------- LAYOUT ---------- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid #1f2937;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            color: aquamarine;
+        }
+
+        .nav-links a {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        main {
+            padding-top: 70px;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        h1, h2, h3 {
+            color: #f9fafb;
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 2rem;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-text {
+            flex: 1 1 260px;
+        }
+
+        .hero-title {
+            font-size: 2.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-role {
+            font-size: 1.2rem;
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        .hero-buttons {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.3rem;
+            border-radius: 999px;
+            border: 1px solid #60a5fa;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn-primary {
+            background: #60a5fa;
+            color: #0b1120;
+            border: none;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .hero-photo {
+            flex: 1 1 220px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-photo-placeholder {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 2px #4b5563;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* ---------- ABOUT ---------- */
+        .about-content {
+            max-width: 750px;
+            font-size: 0.98rem;
+            color: #d1d5db;
+        }
+
+        .about-list {
+            margin-top: 1rem;
+            list-style: disc;
+            padding-left: 1.2rem;
+        }
+
+        /* ---------- SKILLS ---------- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: #020617;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #1f2937;
+        }
+
+        /* ---------- PROJECTS ---------- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Base card styles */
+        .project-card {
+            position: relative;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #1f2937;
+            overflow: hidden;
+        }
+
+        /* Background images for each card */
+        .project-card:nth-child(1) {
+            background-image: url("bank.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .project-card:nth-child(2) {
+            background-image: url("library.png");
+            background-size: cover;
+            background-position: center;
+        } 
+        .project-card:nth-child(3) {
+            background-image: url("employe.png");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Dark overlay for readability */
+        .project-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.55); 
+            backdrop-filter: blur(1px);
+            z-index: 0;
+        }
+
+        /* Content stays above overlay */
+        .project-card * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-tech {
+            font-size: 0.8rem;
+            margin-bottom: 0.6rem;
+            color: #d1d5db;
+        }
+
+        .project-links {
+            margin-top: 0.8rem;
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        /* ---------- EXPERIENCE ---------- */
+        .timeline {
+            border-left: 2px solid #1f2937;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background: #60a5fa;
+            border-radius: 50%;
+            position: absolute;
+            left: -1.9rem;
+            top: 0.3rem;
+        }
+
+        /* ---------- CONTACT ---------- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.3fr;
+            gap: 2rem;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .social-links a {
+            margin-right: 0.8rem;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+
+        form {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        input, textarea {
+            padding: 0.6rem;
+            border-radius: 0.5rem;
+            border: 1px solid #374151;
+            background: #020617;
+            color: #e5e7eb;
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo"><h2 style="color:rgb(104, 180, 29)">Prasannakumar's Portfolio</h2></div>
+            <div class="nav-links">
+                <a href="#home"><strong>Home</strong></a>
+                <a href="#about"><strong>About</strong></a>
+                <a href="#skills"><strong>Skills</strong></a>
+                <a href="#projects"><strong>Projects</strong></a>
+                <a href="#experience"><strong>Experience</strong></a>
+                <a href="#contact"><strong>Contact</strong></a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section id="home">
+        <div class="container hero">
+            <div class="hero-text">
+                <h1 class="hero-title">Hi, I'm Prasannakumar</h1>
+                <p class="hero-role">Java Full Stack Developer</p>
+                <p>
+                    I build end-to-end web applications using Java, HTML5, CSS3, SQL
+                    modern frontend frameworks and relational databases, enabling me to
+                    develop real world web applications.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn">View Projects</a>
+                    <a href="#contact" class="btn">Contact Me</a>
+                    <a href="C:\Users\Prasanna Kumar\Downloads\Prasannakumar_JavaDeveloper.pdf" class="btn btn-primary">Download Resume</a>
+                </div>
+            </div>
+
+            <div class="hero-photo">
+                <div class="hero-photo-placeholder">
+                    <img src="photo.jpg" alt="Portrait of prasannakumar">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>
+                    I'm a Java full stack developer with a focus on building scalable,
+                    maintainable and efficient applications.
+                </p>
+                <ul class="about-list">
+                    <li>Strong foundation in Java, OOP Concepts.</li>
+                    <li>Experience in building web applications with database integration.</li>
+                    <li>Comfortable with Git and Linux.</li>
+                    <li>Regularly solving LeetCode problems.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <p class="section-subtitle">Technologies I work with</p>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Backend (Java)</h3>
+                    <p>Building APIs & backend services.</p>
+                    <div class="skill-tags">
+                        <span class="tag">Java ·</span>
+                        <span class="tag">OOP ·</span>
+                        <span class="tag">JDBC ·</span>
+                        <span class="tag">Hibernate ·</span>
+                        <span class="tag">Spring</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Frontend</h3>
+                    <p>Responsive UI development.</p>
+                    <div class="skill-tags">
+                        <span class="tag">HTML5 ·</span>
+                        <span class="tag">CSS3</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Database & Tools</h3>
+                    <p>Data storage & version control.</p>
+                    <div class="skill-tags">
+                        <span class="tag">MySQL ·</span>
+                        <span class="tag">SQL ·</span>
+                        <span class="tag">Git ·</span>
+                        <span class="tag">GitHub ·</span>
+                        <span class="tag">Linux</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">List of Projects -</p>
+
+            <div class="projects-grid">
+
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <h3>Bank Management System</h3>
+                    <p class="project-tech">Java · Core-Java</p>
+                    <p>
+                        Developed a Bank Management System using Object Oriented Programming (Oops) Concept
+                        enabling real time transactions such as deposit, withdraw, balance enquiry and ATM pin reset.
+                    </p>
+                    <ul class="about-list">
+                        <li>Built REST APIs for banking operations.</li>
+                        <li>Designed relational schema & optimized SQL queries.</li>
+                        <li>Created simple responsive UI for admin & customers.</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/npk40-999/BankApplication" target="_blank">GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <h3>Library Management System</h3>
+                    <p class="project-tech">JAVA · Core-Java · JDBC · MySQL</p>
+                    <p>
+                       A web application for managing books, members, issuing and 
+                       returning books with fine calculation and basic reporting.
+                    </p>
+                    <ul class="about-list">
+                        <li>Implemented CRUD operations for books & users.</li>
+                        <li>Added validation & error handling.</li>
+                        <li>Implemented search & filter features.</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/npk40-999/Library-Management-System" target="_blank">GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <h3>Employee Management System</h3>
+                    <p class="project-tech">JAVA · JDBC · SQL · HTML5 · CSS3 · JSP</p>
+                    <p>
+                        Designed an Employee Registration System with database integration, 
+                        a static web application built to manage and store all employees data 
+                        within an existing SQL database for day to day operations.
+                    </p>
+                    <ul class="about-list">
+                        <li>Built modules for employee CRUD operations.</li>
+                        <li>Optimized SQL interactions using JDBC.</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="#" target="_blank">GitHub</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Experience & Education</h2>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-company">Salesforce Developer Internship</div>
+                    <div class="timeline-role">Intern · Remote</div>
+                    <div class="timeline-duration">06/2022 - 09/2022</div>
+                    <ul>
+                        <li>Worked on customizing Salesforce applications.</li>
+                        <li>Integrated APIs using Apex.</li>
+                        <li>Experience in CRM workflows & LWC components.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-company">Pragati Engineering College</div>
+                    <div class="timeline-role">B.Tech (ECE)</div>
+                    <div class="timeline-duration">2019 - 2023</div>
+                    <p>Participated in projects, elocution competetions and technical events.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <p class="section-subtitle">Let’s connect for opportunities and collaborations</p>
+
+            <div class="contact-grid">
+                <div class="contact-details">
+                    <p><strong>Email:</strong> nethiprasannakumar40@gmail.com</p>
+                    <p><strong>Location:</strong> Rajahmundry, India</p>
+                    <p><strong>Phone:</strong> +91-9703042936</p>
+                    <div class="social-links">
+                        <a href="https://github.com/npk40-999" target="_blank">GitHub</a>
+                        <a href="https://www.linkedin.com/in/prasannakumarnethi/" target="_blank">LinkedIn</a>
+                        <a href="https://leetcode.com/u/npk40/" target="_blank">LeetCode</a>
+                    </div>
+                </div>
+
+                <form action="https://formsubmit.co/nethiprasannakumar40@gmail.com" method="POST">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                    <button class="btn btn-primary" type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h3 style="color:rgb(78,205,209)">Grateful to see you here, glad to have you back again!</h3>
+    <h3 style="color:rgb(78,205,209)">Thank You 😀</h3>
+</footer>
+
+</body>
+</html>
